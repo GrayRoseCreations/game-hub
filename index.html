@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GrayRose Creations Games</title>
+<meta name="description" content="Free browser games by GrayRose Creations: Killer Escape and Summoning Circles.">
+<meta name="theme-color" content="#c4b8be">
+<link rel="icon" type="image/png" href="art/rose.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Nunito+Sans:wght@400;700&family=Oswald:wght@600&family=Pixelify+Sans:wght@600&display=swap">
+<style>
+:root { --ground: #c4b8be; --ink: #2a2329; --soft: #4b4048; --leaf: #35503a; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--ground); color: var(--ink); font: 1.05rem/1.5 "Nunito Sans", system-ui, sans-serif; }
+h1, h2, p { margin: 0; }
+img { image-rendering: pixelated; }
+.wrap { max-width: 68rem; margin: 0 auto; padding: 1.5rem 1.25rem 2.5rem; }
+:focus-visible { outline: 4px solid var(--ink); outline-offset: 4px; }
+
+.studio { display: flex; align-items: center; gap: .25rem; margin-bottom: 1.75rem; }
+.studio img { width: 116px; height: 116px; margin-left: -20px; flex: none; }
+.studio h1 { font: 600 clamp(1.9rem, 6vw, 3.4rem)/1.05 "Pixelify Sans", "Trebuchet MS", sans-serif; }
+.studio p { color: var(--soft); margin-top: .35rem; }
+
+/* Game boxes */
+.games { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: 1.75rem; }
+.game { display: flex; flex-direction: column; color: var(--text); background: var(--box); text-decoration: none; border: 4px solid var(--ink); box-shadow: 10px 10px 0 var(--side); }
+.game:hover { transform: translate(-2px, -2px); box-shadow: 12px 12px 0 var(--side); }
+.game:active { transform: translate(6px, 6px); box-shadow: 4px 4px 0 var(--side); }
+.words { display: flex; flex-direction: column; flex: 1; gap: .7rem; padding: 1.25rem 1.4rem 1.4rem; }
+.words h2 { font: var(--title); color: var(--name); }
+.now { color: var(--quiet); font-size: .95rem; }
+.play { margin-top: auto; align-self: flex-start; padding: .6rem 1.2rem; background: var(--button); color: var(--on-button); font-weight: 700; }
+
+.killer { --box: #0f1419; --side: #7d2430; --text: #e8eef4; --quiet: #9fb0c0; --name: #ff8d99; --button: #b3313f; --on-button: #fff; --title: 600 2.3rem/1.1 Oswald, Impact, sans-serif; }
+.circles { --box: #15122b; --side: #94793f; --text: #f1eefc; --quiet: #bcb7d0; --name: #e8c77a; --button: #e8c77a; --on-button: #15122b; --title: 700 2rem/1.15 Cinzel, Georgia, serif; }
+
+/* Box art */
+.scene { position: relative; height: 232px; overflow: hidden; display: flex; justify-content: center; align-items: flex-end; }
+.killer .scene { background: linear-gradient(#26323d 0 82%, #1b232c 82%); }
+.circles .scene { background: #221d44; align-items: center; gap: .4rem; }
+.scene svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.sprite { position: relative; flex: none; width: 128px; height: 128px; }
+.sprite.big { width: 192px; height: 192px; }
+.killer .sprite { margin: 0 -10px 18px; }
+.killer .big { z-index: 1; }
+.sprite img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.sprite img + img { animation: flip 1.2s step-end infinite; }
+@keyframes flip { 0% { opacity: 0; } 50% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .sprite img + img { animation: none; opacity: 0; } }
+@media (max-width: 26rem) {
+  .sprite { width: 96px; height: 96px; }
+  .sprite.big { width: 160px; height: 160px; }
+  .circles .sprite.big { width: 128px; height: 128px; }
+}
+
+/* Donations */
+.donate { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 2rem; margin-top: 3rem; padding: 1.4rem; background: #e6dce1; border: 4px solid var(--ink); }
+.donate h2 { font: 600 1.6rem/1.2 "Pixelify Sans", "Trebuchet MS", sans-serif; }
+.donate p { max-width: 34rem; margin-top: .25rem; }
+.donate a { padding: .75rem 1.4rem; background: var(--leaf); color: #fff; font-weight: 700; text-decoration: none; }
+.donate a:hover { background: #26402b; }
+
+/* Ad space: takes up no room until something is put inside it */
+.ad { margin-top: 3rem; min-height: 90px; display: grid; place-items: center; overflow: hidden; }
+.ad:empty { display: none; }
+footer { margin-top: 2.5rem; color: var(--soft); font-size: .95rem; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="studio">
+  <img src="art/rose.png" alt="">
+  <div>
+    <h1>GrayRose Creations</h1>
+    <p>Free games you can play in your browser.</p>
+  </div>
+</header>
+
+<main>
+<div class="games">
+
+  <!-- GAME: Killer Escape. To add a game, copy one whole <a class="game"> block and give it its own colors above. -->
+  <a class="game killer" href="https://grayrosecreations.github.io/killer-escape/">
+    <div class="scene" aria-hidden="true">
+      <span class="sprite"><img src="art/killer_3_1.png" alt=""><img src="art/killer_3_2.png" alt=""></span>
+      <span class="sprite big"><img src="art/killer_1_1.png" alt=""><img src="art/killer_1_2.png" alt=""></span>
+      <span class="sprite"><img src="art/killer_2_1.png" alt=""><img src="art/killer_2_2.png" alt=""></span>
+    </div>
+    <div class="words">
+      <h2>Killer Escape</h2>
+      <p>A card game of survival for 4 to 8 players. Fix the car, repair the radio, build a trap or find a matching key, and get out before you draw the killer.</p>
+      <p class="now">Play against bots now. Online play with friends is coming.</p>
+      <span class="play">Play Killer Escape</span>
+    </div>
+  </a>
+
+  <!-- GAME: Summoning Circles -->
+  <a class="game circles" href="https://grayrosecreations.github.io/summoning-circles/">
+    <div class="scene" aria-hidden="true">
+      <svg viewBox="0 0 480 232" preserveAspectRatio="xMidYMid slice" fill="none">
+        <g fill="#2b2554" stroke="#5d5785" stroke-width="2"><path d="M240 116V-24L119-94-2-24v140l121 70z"/><path d="M240 116V-24l121-70 121 70v140l-121 70z"/><path d="M240 116l121 70v140l-121 70-121-70V186z"/></g>
+        <circle cx="240" cy="116" r="92" fill="#15122b"/>
+        <g stroke-width="12"><path d="M240 24A92 92 0 0 1 319.7 162" stroke="#e53935"/><path d="M319.7 162A92 92 0 0 1 160.3 162" stroke="#e53935"/><path d="M160.3 162A92 92 0 0 1 240 24" stroke="#fff"/></g>
+      </svg>
+      <span class="sprite"><img src="art/steam-hydra-1.png" alt=""><img src="art/steam-hydra-2.png" alt=""></span>
+      <span class="sprite"><img src="art/phoenix-1.png" alt=""><img src="art/phoenix-2.png" alt=""></span>
+      <span class="sprite"><img src="art/obsidian-behemoth-1.png" alt=""><img src="art/obsidian-behemoth-2.png" alt=""></span>
+    </div>
+    <div class="words">
+      <h2>Summoning Circles</h2>
+      <p>A two-player tile game. Place hex tiles so their arcs join into circles, summon elemental monsters, and bring your opponent from 10 Health to 0.</p>
+      <p class="now">Try the practice board now. Matches are still being built.</p>
+      <span class="play">Play Summoning Circles</span>
+    </div>
+  </a>
+
+</div>
+
+<!-- AD SPACE 1: paste the ad code between the tags. Leave no spaces or line breaks there while it is unused. -->
+<aside class="ad" aria-label="Advertisement"></aside>
+
+<section class="donate">
+  <div>
+    <h2>Support the games</h2>
+    <p>The games are free to play. If you enjoy them, a donation helps keep them that way.</p>
+  </div>
+  <a href="https://ko-fi.com/grayrosecreations" target="_blank" rel="noopener">Donate on Ko-fi</a>
+</section>
+
+<!-- AD SPACE 2: same as above. -->
+<aside class="ad" aria-label="Advertisement"></aside>
+</main>
+
+<footer>Made by GrayRose Creations</footer>
+</div>
+</body>
+</html>
