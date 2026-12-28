@@ -6,3 +6,4 @@ The main page for GrayRose Creations games. It is one plain page, `index.html`, 
 - **Add a game:** copy one `<a class="game ...">` block in `index.html`, then change its link, words, pictures and colors.
 - **Add ads:** paste the ad code inside either `<aside class="ad">`. Each one stays hidden while it is empty.
 - **Add a coming soon game:** copy the `<div class="game soon">` block and change the name and description. The workers picture (`art/coming_soon_1.png` and `_2.png`) fits any game.
+- **Suggestions:** they go to the same Google Sheet as the games. The hub reads the login and sheet address from Killer Escape's `connect.json`, so set the `VITE_...` secrets in the `killer-escape` repo only.

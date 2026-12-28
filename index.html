@@ -24,6 +24,25 @@ img { image-rendering: pixelated; }
 .studio h1 { font: 600 clamp(1.9rem, 6vw, 3.4rem)/1.05 "Pixelify Sans", "Trebuchet MS", sans-serif; }
 .studio p { color: var(--soft); margin-top: .35rem; }
 
+.suggest { margin-left: auto; }
+button { font: 700 1rem/1.2 "Nunito Sans", system-ui, sans-serif; padding: .7rem 1.2rem; border: 3px solid var(--ink); background: #e6dce1; color: var(--ink); cursor: pointer; }
+button:hover:enabled { background: #f6f0f3; }
+button:disabled { opacity: .5; cursor: not-allowed; }
+@media (max-width: 40rem) { .studio { flex-wrap: wrap; } .studio > div { flex: 1 1 10rem; } .suggest { width: 100%; margin: .75rem 0 0; } }
+
+/* Suggestion box */
+dialog { width: min(34rem, calc(100vw - 2rem)); padding: 1.25rem 1.4rem 1.4rem; border: 4px solid var(--ink); background: var(--ground); color: var(--ink); }
+dialog::backdrop { background: rgb(42 35 41 / .75); }
+dialog header { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+dialog h2 { font-size: 1.5rem; line-height: 1.2; }
+dialog label { display: block; margin-top: 1rem; font-weight: 700; }
+dialog select, dialog textarea { display: block; width: 100%; margin-top: .3rem; padding: .6rem; font: 400 1rem/1.4 "Nunito Sans", system-ui, sans-serif; color: var(--ink); background: #f6f0f3; border: 2px solid var(--ink); border-radius: 0; }
+dialog textarea { resize: vertical; }
+#note { margin: 1rem 0; }
+#sign-in, #send { margin: 0 .5rem .5rem 0; }
+#send { background: var(--leaf); color: #fff; }
+#send:hover:enabled { background: #26402b; }
+
 /* Game boxes */
 .games { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: 1.75rem; }
 .game { display: flex; flex-direction: column; color: var(--text); background: var(--box); text-decoration: none; border: 4px solid var(--ink); box-shadow: 10px 10px 0 var(--side); }
@@ -87,6 +106,7 @@ footer { margin-top: 2.5rem; color: var(--soft); font-size: .95rem; }
     <h1>GrayRose Creations</h1>
     <p>Free games you can play in your browser.</p>
   </div>
+  <button type="button" class="suggest" id="open-suggest">Suggestion</button>
 </header>
 
 <main>
@@ -158,5 +178,86 @@ footer { margin-top: 2.5rem; color: var(--soft); font-size: .95rem; }
 
 <footer>Made by GrayRose Creations</footer>
 </div>
+
+<dialog id="suggest" aria-labelledby="suggest-title">
+  <header>
+    <h2 id="suggest-title">Send a suggestion</h2>
+    <button type="button" id="close-suggest">Close</button>
+  </header>
+  <label>About
+    <select id="topic">
+      <option value="general">General suggestion</option>
+      <option value="killer-escape">Killer Escape</option>
+      <option value="summoning-circles">Summoning Circles</option>
+    </select>
+  </label>
+  <label>Your suggestion
+    <textarea id="text" rows="5" maxlength="2000"></textarea>
+  </label>
+  <p id="note" role="status"></p>
+  <button type="button" id="sign-in" hidden>Sign in with Google</button>
+  <button type="button" id="send" disabled>Send</button>
+</dialog>
+
+<script type="module">
+// Suggestions go to the same Google Sheet as the games. The login and sheet address
+// come from Killer Escape's connect.json, so they are only set up once, in that repo.
+const CONNECT = 'https://grayrosecreations.github.io/killer-escape/connect.json';
+const SDK = 'https://www.gstatic.com/firebasejs/10.13.2/';
+const $ = (id) => document.getElementById(id);
+let connecting, sheet, auth, login, user = null, sentAt = 0;
+
+function show(note) {
+  $('sign-in').hidden = !auth || Boolean(user);
+  $('send').disabled = !user || !$('text').value.trim();
+  if (note !== undefined) $('note').textContent = note;
+}
+
+async function connect() {
+  const reply = await fetch(CONNECT, { cache: 'no-cache' });
+  const settings = reply.ok ? await reply.json() : {};
+  if (!settings.reports?.startsWith('https://') || !settings.firebase?.apiKey) {
+    return show('Suggestions are not connected yet. Please check back soon.');
+  }
+  const [{ initializeApp }, firebaseAuth] = await Promise.all([import(SDK + 'firebase-app.js'), import(SDK + 'firebase-auth.js')]);
+  sheet = settings.reports;
+  login = firebaseAuth;
+  auth = login.getAuth(initializeApp(settings.firebase));
+  login.onAuthStateChanged(auth, (current) => {
+    user = current && !current.isAnonymous ? current : null;
+    show(user ? `Signed in as ${user.email ?? 'a player'}.` : 'Sign in to send a suggestion.');
+  });
+}
+
+$('open-suggest').onclick = () => {
+  $('suggest').showModal();
+  if (connecting) return;
+  show('Connecting...');
+  connecting = connect().catch(() => {
+    connecting = undefined;
+    show('Could not connect. Close this box and try again.');
+  });
+};
+$('close-suggest').onclick = () => $('suggest').close();
+$('text').oninput = () => show();
+$('sign-in').onclick = () => login.signInWithPopup(auth, new login.GoogleAuthProvider()).catch(() => show('Sign in did not finish.'));
+$('send').onclick = async () => {
+  if (Date.now() - sentAt < 60000) return show('Please wait a minute between suggestions.');
+  $('send').disabled = true;
+  try {
+    await fetch(sheet, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({ type: 'SUGGESTION', game: $('topic').value, idToken: await user.getIdToken(), text: $('text').value.trim(), appVersion: 'hub' }),
+    });
+    sentAt = Date.now();
+    $('text').value = '';
+    show('Sent. Thank you!');
+  } catch {
+    show('Could not send. Try again later.');
+  }
+};
+</script>
 </body>
 </html>
