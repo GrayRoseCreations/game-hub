@@ -5,3 +5,4 @@ The main page for GrayRose Creations games. It is one plain page, `index.html`, 
 - **Put it online:** Settings > Pages > Source: "Deploy from a branch", branch `main`, folder `/ (root)`.
 - **Add a game:** copy one `<a class="game ...">` block in `index.html`, then change its link, words, pictures and colors.
 - **Add ads:** paste the ad code inside either `<aside class="ad">`. Each one stays hidden while it is empty.
+- **Add a coming soon game:** copy the `<div class="game soon">` block and change the name and description. The workers picture (`art/coming_soon_1.png` and `_2.png`) fits any game.

@@ -37,6 +37,14 @@ img { image-rendering: pixelated; }
 .killer { --box: #0f1419; --side: #7d2430; --text: #e8eef4; --quiet: #9fb0c0; --name: #ff8d99; --button: #b3313f; --on-button: #fff; --title: 600 2.3rem/1.1 Oswald, Impact, sans-serif; }
 .circles { --box: #15122b; --side: #94793f; --text: #f1eefc; --quiet: #bcb7d0; --name: #e8c77a; --button: #e8c77a; --on-button: #15122b; --title: 700 2rem/1.15 Cinzel, Georgia, serif; }
 
+/* Coming soon boxes: wide, not clickable. Works for any game. */
+.soon { --box: #3a333a; --side: #857782; --text: #f3ecef; --quiet: #ffd04f; --name: #f3ecef; --title: 600 2.1rem/1.1 "Pixelify Sans", "Trebuchet MS", sans-serif; grid-column: 1 / -1; }
+.soon:hover, .soon:active { transform: none; box-shadow: 10px 10px 0 var(--side); }
+.soon .scene { background: linear-gradient(#574d56 0 88%, #2a2329 88%); }
+.soon .sprite { margin-bottom: 16px; }
+.soon .now { font-weight: 700; font-size: 1.05rem; }
+@media (min-width: 48rem) { .soon { flex-direction: row; } .soon .scene { flex: 0 0 20rem; } .soon .words { justify-content: center; } }
+
 /* Box art */
 .scene { position: relative; height: 232px; overflow: hidden; display: flex; justify-content: center; align-items: flex-end; }
 .killer .scene { background: linear-gradient(#26323d 0 82%, #1b232c 82%); }
@@ -47,9 +55,10 @@ img { image-rendering: pixelated; }
 .killer .sprite { margin: 0 -10px 18px; }
 .killer .big { z-index: 1; }
 .sprite img { position: absolute; inset: 0; width: 100%; height: 100%; }
-.sprite img + img { animation: flip 1.2s step-end infinite; }
-@keyframes flip { 0% { opacity: 0; } 50% { opacity: 1; } }
-@media (prefers-reduced-motion: reduce) { .sprite img + img { animation: none; opacity: 0; } }
+.sprite img { animation: flip 1.2s step-end infinite; }
+.sprite img + img { opacity: 0; animation-delay: -.6s; }
+@keyframes flip { 0% { opacity: 1; } 50%, 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .sprite img { animation: none; } }
 @media (max-width: 26rem) {
   .sprite { width: 96px; height: 96px; }
   .sprite.big { width: 160px; height: 160px; }
@@ -117,6 +126,18 @@ footer { margin-top: 2.5rem; color: var(--soft); font-size: .95rem; }
       <span class="play">Play Summoning Circles</span>
     </div>
   </a>
+
+  <!-- COMING SOON: Battle of the Bards. Copy this block for any upcoming game and change only the name and description. -->
+  <div class="game soon">
+    <div class="scene" aria-hidden="true">
+      <span class="sprite big"><img src="art/coming_soon_1.png" alt=""><img src="art/coming_soon_2.png" alt=""></span>
+    </div>
+    <div class="words">
+      <h2>Battle of the Bards</h2>
+      <p class="now">Coming soon</p>
+      <p>A card game where you play the bard. Use your cards to strengthen your fighter, cleric, rogue and wizard, and to hinder the other team.</p>
+    </div>
+  </div>
 
 </div>
 
