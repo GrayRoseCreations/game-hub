@@ -265,10 +265,13 @@ footer { margin-top: 2.5rem; color: var(--soft); font-size: .95rem; }
       <option value="general">General suggestion</option>
       <option value="killer-escape">Killer Escape</option>
       <option value="summoning-circles">Summoning Circles</option>
+      <option value="battle-of-the-bards">Battle of the Bards</option>
+      <option value="wizards-gamble">Wizard's Gamble</option>
+      <option value="zoomies-simulator">Zoomies Simulator</option>
     </select>
   </label>
   <label>Your suggestion
-    <textarea id="text" rows="5" maxlength="2000"></textarea>
+    <textarea id="text" rows="5" maxlength="1950"></textarea>
   </label>
   <p id="note" role="status"></p>
   <button type="button" id="sign-in" hidden>Sign in with Google</button>
@@ -281,6 +284,8 @@ footer { margin-top: 2.5rem; color: var(--soft); font-size: .95rem; }
 const CONNECT = 'https://grayrosecreations.github.io/killer-escape/connect.json';
 const SDK = 'https://www.gstatic.com/firebasejs/10.13.2/';
 const $ = (id) => document.getElementById(id);
+// Games with their own suggestions tab in the sheet. The rest go to General Suggestions with the game's name in front.
+const HAS_TAB = ['general', 'killer-escape', 'summoning-circles'];
 let connecting, sheet, auth, login, user = null, sentAt = 0;
 
 function show(note) {
@@ -320,12 +325,15 @@ $('sign-in').onclick = () => login.signInWithPopup(auth, new login.GoogleAuthPro
 $('send').onclick = async () => {
   if (Date.now() - sentAt < 60000) return show('Please wait a minute between suggestions.');
   $('send').disabled = true;
+  const topic = $('topic');
+  const hasTab = HAS_TAB.includes(topic.value);
+  const text = (hasTab ? '' : `[${topic.selectedOptions[0].textContent}] `) + $('text').value.trim();
   try {
     await fetch(sheet, {
       method: 'POST',
       mode: 'no-cors',
       headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-      body: JSON.stringify({ type: 'SUGGESTION', game: $('topic').value, idToken: await user.getIdToken(), text: $('text').value.trim(), appVersion: 'hub' }),
+      body: JSON.stringify({ type: 'SUGGESTION', game: hasTab ? topic.value : 'general', idToken: await user.getIdToken(), text, appVersion: 'hub' }),
     });
     sentAt = Date.now();
     $('text').value = '';
