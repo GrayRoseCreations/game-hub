@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>GrayRose Creations Games</title>
-<meta name="description" content="Free browser games by GrayRose Creations: Killer Escape, Summoning Circles and Battle of the Bards.">
+<meta name="description" content="Free browser games by GrayRose Creations: Killer Escape, Summoning Circles, Battle of the Bards and Wizard's Gamble.">
 <meta name="theme-color" content="#c4b8be">
 <link rel="icon" type="image/png" href="art/rose.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Nunito+Sans:wght@400;700&family=Oswald:wght@600&family=Pixelify+Sans:wght@600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Grenze+Gotisch:wght@700&family=Nunito+Sans:wght@400;700&family=Oswald:wght@600&family=Pixelify+Sans:wght@600&display=swap">
 <style>
 :root { --ground: #c4b8be; --ink: #2a2329; --soft: #4b4048; --leaf: #35503a; }
 * { box-sizing: border-box; }
@@ -61,6 +61,11 @@ dialog textarea { resize: vertical; }
 .bards .sprite { flex: 0 1 112px; height: auto; aspect-ratio: 1; margin: 0 -6px; }
 .bards .sprite.big { flex-basis: 176px; }
 @media (min-width: 48rem) { .bards { flex-direction: row; } .bards .scene { flex: 0 0 54%; height: auto; min-height: 250px; } .bards .words { justify-content: center; } .bards .play { margin-top: .4rem; } }
+
+.gamble { --box: #14111c; --side: #a82638; --text: #f5eee6; --quiet: #c4bace; --name: #ffd27a; --button: #ffd27a; --on-button: #14111c; --title: 700 2.6rem/1 "Grenze Gotisch", Georgia, serif; grid-column: 1 / -1; }
+.gamble .scene { background: linear-gradient(100deg, #2456b8 0 49.4%, #fff3d6 49.4% 50.6%, #a82638 50.6%); }
+.gamble .sprite { flex: 0 1 448px; height: auto; aspect-ratio: 112 / 36; margin: 0 10px 22px; }
+@media (min-width: 48rem) { .gamble { flex-direction: row; } .gamble .scene { flex: 0 0 54%; height: auto; min-height: 250px; } .gamble .words { justify-content: center; } .gamble .play { margin-top: .4rem; } }
 
 /* Coming soon boxes: wide, not clickable. Works for any game. */
 .soon { --box: #3a333a; --side: #857782; --text: #f3ecef; --quiet: #ffd04f; --name: #f3ecef; --title: 700 2rem/1.15 "Nunito Sans", system-ui, sans-serif; grid-column: 1 / -1; }
@@ -170,17 +175,18 @@ footer { margin-top: 2.5rem; color: var(--soft); font-size: .95rem; }
     </div>
   </a>
 
-  <!-- COMING SOON: Wizard's Gamble -->
-  <div class="game soon">
+  <!-- GAME: Wizard's Gamble -->
+  <a class="game gamble" href="https://grayrosecreations.github.io/wizards-gamble/">
     <div class="scene" aria-hidden="true">
-      <span class="sprite big"><img src="art/coming_soon_1.png" alt=""><img src="art/coming_soon_2.png" alt=""></span>
+      <span class="sprite"><img src="art/wizards-gamble-1.png" alt=""><img src="art/wizards-gamble-2.png" alt=""></span>
     </div>
     <div class="words">
       <h2>Wizard's Gamble</h2>
-      <p class="now">Coming soon</p>
       <p>A dice duel between two wizards. Roll to charge your power as high as you dare, play cards to bend the odds, and stop before you overcharge.</p>
+      <p class="now">Play against bots, share one device, or invite someone online.</p>
+      <span class="play">Play Wizard's Gamble</span>
     </div>
-  </div>
+  </a>
 
   <!-- COMING SOON: to announce a game, copy this block out of the comment and change the name and description.
   <div class="game soon">
