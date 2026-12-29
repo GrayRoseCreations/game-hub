@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>GrayRose Creations Games</title>
-<meta name="description" content="Free browser games by GrayRose Creations: Killer Escape and Summoning Circles.">
+<meta name="description" content="Free browser games by GrayRose Creations: Killer Escape, Summoning Circles and Battle of the Bards.">
 <meta name="theme-color" content="#c4b8be">
 <link rel="icon" type="image/png" href="art/rose.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -55,6 +55,12 @@ dialog textarea { resize: vertical; }
 
 .killer { --box: #0f1419; --side: #7d2430; --text: #e8eef4; --quiet: #9fb0c0; --name: #ff8d99; --button: #b3313f; --on-button: #fff; --title: 600 2.3rem/1.1 Oswald, Impact, sans-serif; }
 .circles { --box: #15122b; --side: #94793f; --text: #f1eefc; --quiet: #bcb7d0; --name: #e8c77a; --button: #e8c77a; --on-button: #15122b; --title: 700 2rem/1.15 Cinzel, Georgia, serif; }
+
+.bards { --box: #2c1740; --side: #8a5a34; --text: #f8effc; --quiet: #d3bfe0; --name: #f3c766; --button: #1f6e50; --on-button: #fff; --title: 700 2rem/1.15 Cinzel, Georgia, serif; grid-column: 1 / -1; }
+.bards .scene { background: radial-gradient(ellipse at 50% 0, #83569a 0, #452a6b 50%, #2c1740 80%); border-bottom: 22px solid #6b4326; }
+.bards .sprite { flex: 0 1 112px; height: auto; aspect-ratio: 1; margin: 0 -6px; }
+.bards .sprite.big { flex-basis: 176px; }
+@media (min-width: 48rem) { .bards { flex-direction: row; } .bards .scene { flex: 0 0 54%; height: auto; min-height: 250px; } .bards .words { justify-content: center; } .bards .play { margin-top: .4rem; } }
 
 /* Coming soon boxes: wide, not clickable. Works for any game. */
 .soon { --box: #3a333a; --side: #857782; --text: #f3ecef; --quiet: #ffd04f; --name: #f3ecef; --title: 700 2rem/1.15 "Nunito Sans", system-ui, sans-serif; grid-column: 1 / -1; }
@@ -147,17 +153,35 @@ footer { margin-top: 2.5rem; color: var(--soft); font-size: .95rem; }
     </div>
   </a>
 
-  <!-- COMING SOON: Battle of the Bards. Copy this block for any upcoming game and change only the name and description. -->
+  <!-- GAME: Battle of the Bards -->
+  <a class="game bards" href="https://grayrosecreations.github.io/battle-of-the-bards/">
+    <div class="scene" aria-hidden="true">
+      <span class="sprite"><img src="art/rogue-1.png" alt=""><img src="art/rogue-2.png" alt=""></span>
+      <span class="sprite"><img src="art/fighter-1.png" alt=""><img src="art/fighter-2.png" alt=""></span>
+      <span class="sprite big"><img src="art/bard-1.png" alt=""><img src="art/bard-2.png" alt=""></span>
+      <span class="sprite"><img src="art/wizard-1.png" alt=""><img src="art/wizard-2.png" alt=""></span>
+      <span class="sprite"><img src="art/cleric-1.png" alt=""><img src="art/cleric-2.png" alt=""></span>
+    </div>
+    <div class="words">
+      <h2>Battle of the Bards</h2>
+      <p>A two-player card game where you play the bard. Your songs strengthen your rogue, fighter, wizard and cleric, or hinder the other team. Bring down the enemy bard to win.</p>
+      <p class="now">Play against bots or share one device now. Online play is coming.</p>
+      <span class="play">Play Battle of the Bards</span>
+    </div>
+  </a>
+
+  <!-- COMING SOON: to announce a game, copy this block out of the comment and change the name and description.
   <div class="game soon">
     <div class="scene" aria-hidden="true">
       <span class="sprite big"><img src="art/coming_soon_1.png" alt=""><img src="art/coming_soon_2.png" alt=""></span>
     </div>
     <div class="words">
-      <h2>Battle of the Bards</h2>
+      <h2>Game name</h2>
       <p class="now">Coming soon</p>
-      <p>A card game where you play the bard. Use your cards to strengthen your fighter, cleric, rogue and wizard, and to hinder the other team.</p>
+      <p>What the game is about.</p>
     </div>
   </div>
+  -->
 
 </div>
 
