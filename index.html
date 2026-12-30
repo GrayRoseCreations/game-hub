@@ -295,7 +295,7 @@ footer { margin-top: 2.5rem; color: var(--soft); font-size: .95rem; }
     </select>
   </label>
   <label>Your suggestion
-    <textarea id="text" rows="5" maxlength="2000"></textarea>
+    <textarea id="text" rows="5" maxlength="1980"></textarea>
   </label>
   <p id="note" role="status"></p>
   <button type="button" id="sign-in" hidden>Sign in with Google</button>
@@ -308,7 +308,9 @@ footer { margin-top: 2.5rem; color: var(--soft); font-size: .95rem; }
 const CONNECT = 'https://grayrosecreations.github.io/killer-escape/connect.json';
 const SDK = 'https://www.gstatic.com/firebasejs/10.13.2/';
 const $ = (id) => document.getElementById(id);
-// Each choice in the About list has its own tab in the sheet. To add a game, also add it to the sheet's script.
+// Each choice in the About list has its own tab in the sheet. The sheet's script only knows the games it was made for.
+// Newer games are sent to General with their name in front, and a formula in their tab copies them there.
+const NEW_GAMES = ['scorchsworn'];
 let connecting, sheet, auth, login, user = null, sentAt = 0;
 
 function show(note) {
@@ -348,13 +350,15 @@ $('sign-in').onclick = () => login.signInWithPopup(auth, new login.GoogleAuthPro
 $('send').onclick = async () => {
   if (Date.now() - sentAt < 60000) return show('Please wait a minute between suggestions.');
   $('send').disabled = true;
-  const text = $('text').value.trim();
+  const topic = $('topic');
+  const isNew = NEW_GAMES.includes(topic.value);
+  const text = (isNew ? `[${topic.selectedOptions[0].textContent}] ` : '') + $('text').value.trim();
   try {
     await fetch(sheet, {
       method: 'POST',
       mode: 'no-cors',
       headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-      body: JSON.stringify({ type: 'SUGGESTION', game: $('topic').value, idToken: await user.getIdToken(), text, appVersion: 'hub' }),
+      body: JSON.stringify({ type: 'SUGGESTION', game: isNew ? 'general' : topic.value, idToken: await user.getIdToken(), text, appVersion: 'hub' }),
     });
     sentAt = Date.now();
     $('text').value = '';
