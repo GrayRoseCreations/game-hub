@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>GrayRose Creations Games</title>
-<meta name="description" content="Free browser games by GrayRose Creations: Killer Escape, Summoning Circles, Battle of the Bards, Wizard's Gamble, Zoomies Simulator, Scorchsworn and Dawn Watch.">
+<meta name="description" content="Free browser games by GrayRose Creations: Killer Escape, Summoning Circles, Battle of the Bards, Wizard's Gamble, Zoomies Simulator, Scorchsworn, Dawn Watch and Call Your Hits.">
 <meta name="theme-color" content="#c4b8be">
 <link rel="icon" type="image/png" href="art/rose.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@800&family=Cinzel:wght@700&family=Grenze+Gotisch:wght@700&family=Nunito+Sans:wght@400;700&family=Oswald:wght@600&family=Pixelify+Sans:wght@600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@800&family=Cinzel:wght@700&family=Grenze+Gotisch:wght@700&family=Nunito+Sans:wght@400;700&family=Oswald:wght@600&family=Pixelify+Sans:wght@600&family=Saira+Stencil+One&display=swap">
 <style>
 :root { --ground: #c4b8be; --ink: #2a2329; --soft: #4b4048; --leaf: #35503a; }
 * { box-sizing: border-box; }
@@ -90,6 +90,14 @@ dialog textarea { resize: vertical; }
 .dawn .sprite img { object-fit: cover; animation-duration: .7s; }
 .dawn .sprite img + img { animation-delay: -.35s; }
 @media (min-width: 48rem) { .dawn { flex-direction: row; } .dawn .scene { flex: 0 0 54%; aspect-ratio: auto; min-height: 290px; } .dawn .sprite { position: absolute; inset: 0; } .dawn .words { justify-content: center; } .dawn .play { margin-top: .4rem; } }
+
+.airsoft { --box: #12397f; --side: #ff7a1f; --text: #f2f8ff; --quiet: #bcd4f5; --name: #ffffff; --button: #ff7a1f; --on-button: #2a0f00; --title: 400 2.3rem/1.05 "Saira Stencil One", "Trebuchet MS", sans-serif; grid-column: 1 / -1; }
+.airsoft h2 small { display: block; font-size: .55em; color: var(--text); }
+.airsoft .scene { height: auto; aspect-ratio: 720 / 390; }
+.airsoft .sprite { width: 100%; height: 100%; }
+.airsoft .sprite img { object-fit: cover; animation-duration: .7s; }
+.airsoft .sprite img + img { animation-delay: -.35s; }
+@media (min-width: 48rem) { .airsoft { flex-direction: row; } .airsoft .scene { flex: 0 0 54%; aspect-ratio: auto; min-height: 290px; } .airsoft .sprite { position: absolute; inset: 0; } .airsoft .words { justify-content: center; } .airsoft .play { margin-top: .4rem; } }
 
 /* Coming soon boxes: wide, not clickable. Works for any game. */
 .soon { --box: #3a333a; --side: #857782; --text: #f3ecef; --quiet: #ffd04f; --name: #f3ecef; --title: 700 2rem/1.15 "Nunito Sans", system-ui, sans-serif; grid-column: 1 / -1; }
@@ -254,6 +262,19 @@ footer button { padding: .5rem .9rem; font-size: .95rem; }
     </div>
   </a>
 
+  <!-- GAME: Call Your Hits -->
+  <a class="game airsoft" href="https://grayrosecreations.github.io/call-your-hits/">
+    <div class="scene" aria-hidden="true">
+      <span class="sprite"><img src="art/call-your-hits-1.jpg" alt=""><img src="art/call-your-hits-2.jpg" alt=""></span>
+    </div>
+    <div class="words">
+      <h2>Call Your Hits</h2>
+      <p>A top-down airsoft game. Build your gun on the workbench, pick a field, and play free for all or teams. One BB and you are out.</p>
+      <p class="now">Live now. Play against bots or online with friends.</p>
+      <span class="play">Play Call Your Hits</span>
+    </div>
+  </a>
+
   <!-- Coming soon games stay below this line, after every game that is live. -->
 
   <!-- COMING SOON: Beware the Pungeon: Realm of the Badger King -->
@@ -316,6 +337,7 @@ footer button { padding: .5rem .9rem; font-size: .95rem; }
       <option value="zoomies-simulator">Zoomies Simulator</option>
       <option value="scorchsworn">Scorchsworn</option>
       <option value="dawn-watch">Dawn Watch</option>
+      <option value="call-your-hits">Call Your Hits</option>
       <option value="beware-the-pungeon">Beware the Pungeon</option>
     </select>
   </label>
@@ -347,7 +369,7 @@ const SDK = 'https://www.gstatic.com/firebasejs/10.13.2/';
 const $ = (id) => document.getElementById(id);
 // Each choice in the About list has its own tab in the sheet. The sheet's script only knows the games it was made for.
 // Newer games are sent to General with their name in front, and a formula in their tab copies them there.
-const NEW_GAMES = ['scorchsworn', 'dawn-watch'];
+const NEW_GAMES = ['scorchsworn', 'dawn-watch', 'call-your-hits'];
 let connecting, sheet, auth, login, user = null, sentAt = 0;
 
 function show(note) {
