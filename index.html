@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>GrayRose Creations Games</title>
-<meta name="description" content="Free browser games by GrayRose Creations: Killer Escape, Summoning Circles, Battle of the Bards, Wizard's Gamble, Zoomies Simulator and Scorchsworn.">
+<meta name="description" content="Free browser games by GrayRose Creations: Killer Escape, Summoning Circles, Battle of the Bards, Wizard's Gamble, Zoomies Simulator, Scorchsworn and Dawn Watch.">
 <meta name="theme-color" content="#c4b8be">
 <link rel="icon" type="image/png" href="art/rose.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Grenze+Gotisch:wght@700&family=Nunito+Sans:wght@400;700&family=Oswald:wght@600&family=Pixelify+Sans:wght@600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@800&family=Cinzel:wght@700&family=Grenze+Gotisch:wght@700&family=Nunito+Sans:wght@400;700&family=Oswald:wght@600&family=Pixelify+Sans:wght@600&display=swap">
 <style>
 :root { --ground: #c4b8be; --ink: #2a2329; --soft: #4b4048; --leaf: #35503a; }
 * { box-sizing: border-box; }
@@ -82,6 +82,14 @@ dialog textarea { resize: vertical; }
 .scorch .sprite img { object-fit: cover; animation-duration: .7s; }
 .scorch .sprite img + img { animation-delay: -.35s; }
 @media (min-width: 48rem) { .scorch { flex-direction: row; } .scorch .scene { flex: 0 0 54%; aspect-ratio: auto; min-height: 290px; } .scorch .sprite { position: absolute; inset: 0; } .scorch .words { justify-content: center; } .scorch .play { margin-top: .4rem; } }
+
+.dawn { --box: #5b2f6e; --side: #ff7a5c; --text: #fff6e6; --quiet: #ecd3f3; --name: #ffd15c; --button: #ffd15c; --on-button: #3b1f4a; --title: 800 2.4rem/1.05 "Baloo 2", "Trebuchet MS", sans-serif; grid-column: 1 / -1; }
+.dawn h2 small { display: block; font-size: .55em; color: var(--text); }
+.dawn .scene { height: auto; aspect-ratio: 720 / 390; }
+.dawn .sprite { width: 100%; height: 100%; }
+.dawn .sprite img { object-fit: cover; animation-duration: .7s; }
+.dawn .sprite img + img { animation-delay: -.35s; }
+@media (min-width: 48rem) { .dawn { flex-direction: row; } .dawn .scene { flex: 0 0 54%; aspect-ratio: auto; min-height: 290px; } .dawn .sprite { position: absolute; inset: 0; } .dawn .words { justify-content: center; } .dawn .play { margin-top: .4rem; } }
 
 /* Coming soon boxes: wide, not clickable. Works for any game. */
 .soon { --box: #3a333a; --side: #857782; --text: #f3ecef; --quiet: #ffd04f; --name: #f3ecef; --title: 700 2rem/1.15 "Nunito Sans", system-ui, sans-serif; grid-column: 1 / -1; }
@@ -233,6 +241,19 @@ footer button { padding: .5rem .9rem; font-size: .95rem; }
     </div>
   </a>
 
+  <!-- GAME: Dawn Watch -->
+  <a class="game dawn" href="https://grayrosecreations.github.io/dawn-watch/">
+    <div class="scene" aria-hidden="true">
+      <span class="sprite"><img src="art/dawn-watch-1.png" alt=""><img src="art/dawn-watch-2.png" alt=""></span>
+    </div>
+    <div class="words">
+      <h2>Dawn Watch <small>Cub School</small></h2>
+      <p>Design your own lion and four cubs. Feed them, play with them and tuck them in, then train them to leap rivers, tiptoe and roar so they can help animals in trouble.</p>
+      <p class="now">Live now. A gentle game for kids, to play on your own.</p>
+      <span class="play">Play Dawn Watch</span>
+    </div>
+  </a>
+
   <!-- Coming soon games stay below this line, after every game that is live. -->
 
   <!-- COMING SOON: Beware the Pungeon: Realm of the Badger King -->
@@ -294,6 +315,7 @@ footer button { padding: .5rem .9rem; font-size: .95rem; }
       <option value="wizards-gamble">Wizard's Gamble</option>
       <option value="zoomies-simulator">Zoomies Simulator</option>
       <option value="scorchsworn">Scorchsworn</option>
+      <option value="dawn-watch">Dawn Watch</option>
       <option value="beware-the-pungeon">Beware the Pungeon</option>
     </select>
   </label>
@@ -325,7 +347,7 @@ const SDK = 'https://www.gstatic.com/firebasejs/10.13.2/';
 const $ = (id) => document.getElementById(id);
 // Each choice in the About list has its own tab in the sheet. The sheet's script only knows the games it was made for.
 // Newer games are sent to General with their name in front, and a formula in their tab copies them there.
-const NEW_GAMES = ['scorchsworn'];
+const NEW_GAMES = ['scorchsworn', 'dawn-watch'];
 let connecting, sheet, auth, login, user = null, sentAt = 0;
 
 function show(note) {
