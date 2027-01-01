@@ -15,7 +15,8 @@
   const GAMES = {
     'game-hub': 'Game Hub', 'killer-escape': 'Killer Escape', 'summoning-circles': 'Summoning Circles',
     'battle-of-the-bards': 'Battle of the Bards', 'wizards-gamble': "Wizard's Gamble",
-    'zoomies-simulator': 'Zoomies Simulator', 'scorchsworn': 'Scorchsworn', 'call-your-hits': 'Call Your Hits'
+    'zoomies-simulator': 'Zoomies Simulator', 'scorchsworn': 'Scorchsworn', 'call-your-hits': 'Call Your Hits',
+    'wave-goodbye': 'Beware the Pungeon: Wave Goodbye'
   };
   const get = (key) => { try { return localStorage.getItem(key); } catch { return null; } };
   const put = (key, value) => { try { value === null ? localStorage.removeItem(key) : localStorage.setItem(key, value); } catch { /* storage is blocked */ } };
