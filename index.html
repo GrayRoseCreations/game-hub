@@ -377,7 +377,7 @@ footer button { padding: .5rem .9rem; font-size: .95rem; }
     <h2 id="counts-title">What we count</h2>
     <button type="button" id="close-counts">Close</button>
   </header>
-  <p>To make the games better, we count how they are played: which game, how long, how far you got, whether you won, and which cards or gear you used. If a game breaks, we also see the error and the type of browser.</p>
+  <p>To make the games better, we count how they are played: which game, how long, how far you got, whether you won, which heroes, abilities, cards or gear you used, and what you unlocked and when. If a game breaks, we also see the error and the type of browser.</p>
   <p>We do not count your name, email or anything you type. Your browser gets a random code so that ten visits from you do not look like ten people. The counts are kept in our own Google Sheet, and nothing is sold or used for ads.</p>
   <p id="count-now" role="status"></p>
   <button type="button" id="count-switch"></button>
@@ -426,6 +426,9 @@ $('open-suggest').onclick = () => {
     show('Could not connect. Close this box and try again.');
   });
 };
+// A game can link here with ?suggest=its-name to open the box on that game.
+const asked = new URLSearchParams(location.search).get('suggest');
+if (asked && [...$('topic').options].some((o) => o.value === asked)) { $('topic').value = asked; $('open-suggest').click(); }
 // The switch covers every game, because they all share this address.
 function showCounts() {
   const isOn = !window.Track?.isOff;

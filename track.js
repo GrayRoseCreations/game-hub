@@ -103,6 +103,8 @@
       live = null;
       post(stamp(rows));
     },
+    /** One row sent right away, for things that happen outside a playthrough, such as buying something */
+    note(tab, data, id = code()) { if (isReal) post(stamp([[tab, id, { Player: player, ...data }]])); },
     get isPlaying() { return live !== null; }
   };
   if (!isReal) return;
