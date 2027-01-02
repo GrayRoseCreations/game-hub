@@ -6,6 +6,8 @@
  * A game calls Track.begin({ game, id, sum, rows }) when a playthrough starts and Track.end(result) when it is over.
  *   sum(result)  what goes on the "Log Plays" tab
  *   rows(result) more rows, as [tab, id, { Column: value }]
+ * A game that asks for the player's age sets window.TRACK_HOLD first. Nothing is counted or kept until the age group is saved as "grc-age"
+ * and the game calls Track.allow(). A player in the "kid" group (under 13) is never counted, on any of our pages.
  * If the page is closed or hidden first, the same rows are sent with the result "Left". Coming back and finishing corrects them,
  * because a row with an ID the sheet already has is updated instead of added.
  */
@@ -26,11 +28,19 @@
   const game = GAMES[folder] || '';
   // Only the real website counts. "?test" pages and copies of a game elsewhere do not.
   const isReal = window.TRACK_TEST || (location.hostname === 'grayrosecreations.github.io' && game && !/[?&]test\b/.test(location.search));
-  const isOff = () => !isReal || get('grc-count') === 'off';
+  const isKid = () => get('grc-age') === 'kid';
+  let held = Boolean(window.TRACK_HOLD) && !get('grc-age');
+  const isOff = () => !isReal || held || isKid() || get('grc-count') === 'off';
 
-  let player = get('grc-player');
-  if (!player && !isOff()) put('grc-player', player = code());
-  player = player || 'unknown';
+  let player = 'unknown';
+  function forget() { put('grc-player', null); put('grc-wait', null); put('grc-visits', null); player = 'unknown'; }
+  function meet() {
+    if (isOff()) return;
+    player = get('grc-player') || code();
+    put('grc-player', player);
+  }
+  if (isKid()) forget();
+  meet();
 
   // Time with the page on screen. A page left open in a pocket does not count.
   let shown = 0, since = document.hidden ? 0 : Date.now();
@@ -67,7 +77,7 @@
   }
 
   const visit = code();
-  const visits = (Number(get('grc-visits')) || 0) + 1;
+  let visits = 1;
   const device = () => {
     const small = Math.min(screen.width, screen.height);
     return !matchMedia('(pointer: coarse)').matches ? 'Computer' : small < 600 ? 'Phone' : 'Tablet';
@@ -89,10 +99,18 @@
   }
 
   window.Track = {
-    player, code,
-    get isOff() { return get('grc-count') === 'off'; },
-    turn(on) { put('grc-count', on ? null : 'off'); if (!on) { live = null; put('grc-player', null); put('grc-wait', null); } },
+    get player() { return player; },
+    code,
+    get isOff() { return isKid() || get('grc-count') === 'off'; },
+    turn(on) { put('grc-count', on ? null : 'off'); if (!on) { live = null; forget(); } else meet(); },
+    /** Call once the age group is saved. Counting starts now, unless the player is under 13 */
+    allow() {
+      const was = held;
+      held = false;
+      if (isKid()) { live = null; forget(); } else if (was) { meet(); arrive(); }
+    },
     begin(play) {
+      if (isOff()) return '';
       if (live) this.end('Left');
       live = { game, ...play, id: play.id || code(), from: seconds() - (play.before || 0) };
       return live.id;
@@ -104,12 +122,14 @@
       post(stamp(rows));
     },
     /** One row sent right away, for things that happen outside a playthrough, such as buying something */
-    note(tab, data, id = code()) { if (isReal) post(stamp([[tab, id, { Player: player, ...data }]])); },
+    note(tab, data, id = code()) { if (!isOff()) post(stamp([[tab, id, { Player: player, ...data }]])); },
     get isPlaying() { return live !== null; }
   };
   if (!isReal) return;
 
-  if (!isOff()) {
+  function arrive() {
+    if (isOff()) return;
+    visits = (Number(get('grc-visits')) || 0) + 1;
     put('grc-visits', String(visits));
     let waiting = [];
     try { waiting = JSON.parse(get('grc-wait') || '[]'); } catch { /* nothing kept */ }
@@ -117,6 +137,7 @@
     post(waiting);
     post(stamp([visitRow()]));
   }
+  arrive();
   const hide = () => {
     if (since) { shown += Date.now() - since; since = 0; }
     snapshot();
